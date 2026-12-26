@@ -16709,10 +16709,14 @@ static ssize_t wlan_boot_cb(struct kobject *kobj,
 		return -EALREADY;
 	}
 
-	if (hdd_driver_load())
+	pr_info("T540WIFI qcacld load requested\n");
+	if (hdd_driver_load()) {
+		pr_info("T540WIFI qcacld load failed\n");
 		return -EIO;
+	}
 
 	wlan_loader->loaded_state = MODULE_INITIALIZED;
+	pr_info("T540WIFI qcacld loaded\n");
 
 	return count;
 }
@@ -16832,6 +16836,7 @@ static int __init hdd_module_init(void)
 	int ret = -EINVAL;
 
 	ret = wlan_init_sysfs();
+	pr_info("T540WIFI boot_wlan sysfs ret=%d\n", ret);
 	if (ret)
 		hdd_err("Failed to create sysfs entry");
 

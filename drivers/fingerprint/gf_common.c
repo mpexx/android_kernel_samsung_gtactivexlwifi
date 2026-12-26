@@ -27,6 +27,7 @@
 
 #ifdef CONFIG_OF
 #include <linux/of.h>
+#include <linux/of_gpio.h>
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
 #endif
@@ -842,6 +843,10 @@ static int gfspi_probe(struct spi_device *spi)
 	int retry = 0;
 #endif
 	pr_info("%s\n", __func__);
+
+	/* The Samsung helper maps a deferred GPIO lookup to a permanent error. */
+	if (of_get_named_gpio(spi->dev.of_node, "goodix,gpio_pwr", 0) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
 
 	/* Allocate driver data */
 	gf_dev = kzalloc(sizeof(struct gf_device), GFP_KERNEL);

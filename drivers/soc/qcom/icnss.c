@@ -2829,6 +2829,8 @@ static void icnss_driver_event_work(struct work_struct *work)
 		}
 
 		penv->stats.events[event->type].processed++;
+		pr_info("T540WIFI icnss %s ret=%d\n",
+			icnss_driver_event_to_str(event->type), ret);
 
 		icnss_pr_dbg("Event Processed: %s%s(%d), ret: %d, state: 0x%lx\n",
 			     icnss_driver_event_to_str(event->type),
@@ -5273,6 +5275,7 @@ static int icnss_probe(struct platform_device *pdev)
 	init_completion(&priv->unblock_shutdown);
 
 	icnss_pr_info("Platform driver probed successfully\n");
+	pr_info("T540WIFI icnss probed\n");
 
 	return 0;
 

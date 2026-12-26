@@ -1073,6 +1073,11 @@ static int pil_tz_driver_probe(struct platform_device *pdev)
 	u32 proxy_timeout, crypto_id;
 	int len, rc;
 
+	/* Wait for the T540 GPIO expander before PIL claims the proxy IRQ. */
+	if (of_find_property(pdev->dev.of_node, "qcom,gpio-sensor-ldo", NULL) &&
+	    of_get_named_gpio(pdev->dev.of_node, "qcom,gpio-sensor-ldo", 0) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
+
 	d = devm_kzalloc(&pdev->dev, sizeof(*d), GFP_KERNEL);
 	if (!d)
 		return -ENOMEM;

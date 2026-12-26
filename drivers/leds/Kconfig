@@ -746,3 +746,7 @@ comment "LED Triggers"
 source "drivers/leds/trigger/Kconfig"
 
 endif # NEW_LEDS
+
+config LEDS_SM5705
+	bool "SM5705 flash LED"
+	depends on LEDS_CLASS && MFD_SM5705

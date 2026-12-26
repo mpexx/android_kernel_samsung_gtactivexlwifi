@@ -299,7 +299,10 @@ static const char * const fw_path[] = {
 	"/lib/firmware/" UTS_RELEASE,
 	"/lib/firmware",
 	"/firmware/image",
-	"/firmware-modem/image"
+	"/firmware-modem/image",
+	"/vendor/firmware",
+	"/vendor/firmware_mnt/image",
+	"/vendor/firmware-modem/image"
 };
 
 /*
